@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>User Management System</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">UserBase</span>
+      </div>
+      <div class="header-badge">
+        <span class="badge-dot"></span>
+        Flask + SQLite
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Hero -->
+    <section class="hero">
+      <h1 class="hero-title">User Management<br/><span class="accent">System</span></h1>
+      <p class="hero-sub">Add, view, and manage users stored in your SQLite database.</p>
+    </section>
+
+    <!-- Add User Form -->
+    <section class="card form-card">
+      <div class="card-header">
+        <span class="card-icon">＋</span>
+        <h2>Add New User</h2>
+      </div>
+
+      <form method="POST" action="/" class="user-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="name">Full Name <span class="required">*</span></label>
+            <input type="text" id="name" name="name" placeholder="e.g. Mohammed Rishan" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address <span class="required">*</span></label>
+            <input type="email" id="email" name="email" placeholder="e.g. rishan@email.com" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="text" id="phone" name="phone" placeholder="e.g. +91 98765 43210" />
+          </div>
+          <div class="form-group">
+            <label for="role">Role / Department</label>
+            <input type="text" id="role" name="role" placeholder="e.g. Intern, Developer" />
+          </div>
+        </div>
+        <button type="submit" class="btn-submit">
+          <span>Add User</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Users Table -->
+    <section class="card table-card">
+      <div class="card-header">
+        <span class="card-icon">◈</span>
+        <h2>All Users</h2>
+        <span class="user-count">{{ users|length }} record{{ 's' if users|length != 1 else '' }}</span>
+      </div>
+
+      {% if users %}
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Role</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for user in users %}
+            <tr>
+              <td class="id-cell">{{ user.id }}</td>
+              <td class="name-cell">
+                <span class="avatar">{{ user.name[0].upper() }}</span>
+                {{ user.name }}
+              </td>
+              <td>{{ user.email }}</td>
+              <td>{{ user.phone if user.phone else '—' }}</td>
+              <td>
+                {% if user.role %}
+                <span class="role-badge">{{ user.role }}</span>
+                {% else %}
+                <span class="empty">—</span>
+                {% endif %}
+              </td>
+              <td>
+                <form method="POST" action="/delete/{{ user.id }}" onsubmit="return confirm('Delete this user?')">
+                  <button type="submit" class="btn-delete">Delete</button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="empty-state">
+        <span class="empty-icon">👤</span>
+        <p>No users yet. Add your first user above!</p>
+      </div>
+      {% endif %}
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>MainCrafts Internship — Python Full Stack Task 1 &nbsp;·&nbsp; Built with Flask + SQLite</p>
+  </footer>
+
+</body>
+</html>
